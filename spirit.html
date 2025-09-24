@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Spirit Animal Quiz — Remote Photos</title>
+<style>
+  :root{--bg:#ffffff;--text:#1f2937;--muted:#6b7280;--panel:#ffffff;--border:#e5e7eb;--ink:#0b0b0b;
+        --indigo:#6366f1;--violet:#a78bfa;--accent:#22d3ee;--accent-2:#f472b6;--accent-3:#f59e0b;--accent-4:#34d399;}
+  *{box-sizing:border-box} html,body{height:100%} .hidden{display:none !important}
+  body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--text);
+       background:radial-gradient(1000px 700px at -10% -10%, rgba(167,139,250,.18), transparent 40%),
+                  radial-gradient(900px 700px at 110% -10%, rgba(34,211,238,.16), transparent 45%),
+                  radial-gradient(900px 900px at 0% 110%, rgba(244,114,182,.14), transparent 50%),
+                  radial-gradient(800px 800px at 100% 110%, rgba(251,191,36,.14), transparent 50%),#fff;}
+  .wrap{max-width:960px;margin:0 auto;padding:28px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand svg{width:48px;height:48px}
+  .title{font-size:clamp(22px,3vw,34px);font-weight:900;letter-spacing:.2px;
+         background:linear-gradient(90deg,var(--indigo),var(--violet),var(--accent-2),var(--accent));
+         -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);font-size:14px}
+  .panel{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
+  .center{display:grid;place-items:center;min-height:36vh;text-align:center}
+  .btn{appearance:none;border:0;cursor:pointer;border-radius:12px;padding:14px 16px;font-weight:800}
+  .btn.primary{background:linear-gradient(135deg,var(--indigo),var(--accent-2),var(--accent));color:#fff}
+  .btn.ghost{background:#fff;border:1px solid var(--border);color:var(--text)}
+  .btn[disabled]{opacity:.6;cursor:not-allowed}
+  .btn:focus{outline:3px solid rgba(99,102,241,.35);outline-offset:2px}
+  .q-head{display:flex;justify-content:space-between;gap:14px;align-items:center;margin:6px 0 14px}
+  .progress{height:10px;background:#f3f4f6;border-radius:999px;overflow:hidden}
+  .progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--indigo),var(--accent-2),var(--accent-3),var(--accent-4));transition:width .35s ease}
+  .q-text{font-size:clamp(18px,2.3vw,22px);font-weight:800}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  @media (max-width:640px){.options{grid-template-columns:1fr}}
+  .opt{display:block}
+  .opt input{position:absolute;opacity:0;width:0;height:0}
+  .card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center;min-height:84px;
+        transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease}
+  .card:hover{transform:translateY(-2px);border-color:#cbd5e1;box-shadow:0 8px 20px rgba(2,6,23,.08)}
+  .thumb{flex:0 0 64px;width:64px;height:64px;display:grid;place-items:center;border-radius:12px;box-shadow:inset 0 0 0 2px rgba(2,6,23,.08)}
+  .card .label{font-weight:800} .card .desc{font-size:13px;color:var(--muted)}
+  .opt input:focus + .card{outline:3px solid rgba(99,102,241,.35);outline-offset:2px}
+  .opt input:checked + .card{border-color:#a5b4fc;box-shadow:0 0 0 3px rgba(165,180,252,.35)}
+  .hero{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:center}
+  @media (max-width:900px){.hero{grid-template-columns:1fr}}
+  .photo{width:100%;max-width:260px;border-radius:16px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(15,23,42,.06);object-fit:cover}
+  .r-title{font-size:clamp(22px,3vw,30px);font-weight:900;margin:10px 0 6px}
+  .r-tag{color:var(--muted);margin:0 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true">
+        <defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".5" stop-color="#f472b6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>
+        <circle cx="32" cy="32" r="30" fill="url(#g1)" opacity=".22" stroke="#a5b4fc" stroke-width="3"/>
+        <path d="M20 38c6 2 18 2 24 0" fill="none" stroke="#f472b6" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="24" cy="26" r="4" fill="#6366f1"/><circle cx="40" cy="26" r="4" fill="#22d3ee"/>
+      </svg>
+      <div>
+        <div class="title">Spirit Animal Quiz</div>
+        <div class="sub">Grade 8 • ESL • Colombia • Offline</div>
+      </div>
+    </div>
+    <button id="btnStartTop" class="btn ghost" type="button">Start</button>
+  </header>
+
+  <section id="screen-intro" class="panel center">
+    <div>
+      <h1 class="title" style="margin-top:0">Find your spiritual animal</h1>
+      <button id="btnStart" class="btn primary" type="button" style="margin-top:14px">Start Quiz</button>
+    </div>
+  </section>
+
+  <section id="screen-quiz" class="panel hidden">
+    <div class="q-head">
+      <div id="q-count" class="sub">Question 1 of 10</div>
+      <div class="progress" aria-hidden="true"><div id="q-progress"></div></div>
+    </div>
+    <div id="q-text" class="q-text">…</div>
+    <form id="q-form" class="options" aria-live="polite"></form>
+    <div style="display:flex;justify-content:space-between;gap:10px;margin-top:16px">
+      <button id="btnBack" class="btn ghost" type="button">Back</button>
+      <button id="btnNext" class="btn primary" type="button" disabled>Next</button>
+    </div>
+  </section>
+
+  <section id="screen-result" class="panel hidden">
+    <div class="hero">
+      <img id="r-photo" class="photo" alt="Animal photo" />
+      <div>
+        <h2 class="r-title" id="r-title">Your spirit animal is…</h2>
+        <div class="r-tag" id="r-tag"></div>
+        <p id="r-desc"></p>
+        <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end">
+          <button id="btnPrint" class="btn ghost" type="button">Print result</button>
+          <button id="btnRetake" class="btn primary" type="button">Retake</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  const PHOTO = {
+    wolf:'https://i.postimg.cc/CRvtxyZq/Gemini-Generated-Image-1pkgrp1pkgrp1pkg.png',
+    eagle:'https://i.postimg.cc/1Vc7xbh4/Gemini-Generated-Image-nmvsnnmvsnnmvsnn.png',
+    bear:'https://i.postimg.cc/0bnXVg0B/Gemini-Generated-Image-nmvsonmvsonmvson.png',
+    cat:'https://i.postimg.cc/TpfHj2gb/Gemini-Generated-Image-nmvsqnmvsqnmvsqn.png',
+    fox:'https://i.postimg.cc/V5WcPVFj/Gemini-Generated-Image-nmvsrnmvsrnmvsrn.png',
+    owl:'https://i.postimg.cc/pp0bp54r/Gemini-Generated-Image-nmvssnmvssnmvssn.png',
+    tiger:'https://i.postimg.cc/k6ShsBTQ/Gemini-Generated-Image-ob9mjbob9mjbob9m.png',
+    shark:'https://i.postimg.cc/ZnhYgmNC/Gemini-Generated-Image-rg7mblrg7mblrg7m.png',
+    butterfly:'https://i.postimg.cc/QBwycpJN/Gemini-Generated-Image-eolcjteolcjteolc.png'
+  };
+  const ANIMALS = {
+    wolf:{name:'Wolf',desc:'You value loyalty and teamwork. You help your group and take the lead when it is needed.'},
+    owl:{name:'Owl',desc:'You are calm and think before you act. You like to learn and see patterns other people miss.'},
+    fox:{name:'Fox',desc:'You are clever and flexible. You enjoy creative ideas and new ways to solve problems.'},
+    cat:{name:'Cat',desc:'You are independent and careful. You like to work in your own way and protect your time.'},
+    butterfly:{name:'Butterfly',desc:'You enjoy change and growth. You try new styles and bring fresh energy.'},
+    bear:{name:'Bear',desc:'You are steady and kind. People trust you and feel safe with you.'},
+    eagle:{name:'Eagle',desc:'You see the big picture. You make plans and guide others with clear vision.'},
+    tiger:{name:'Tiger',desc:'You are brave and focused. You like big goals and put in strong effort.'},
+    snake:{name:'Snake',desc:'You are strategic and calm. You know when to move and when to wait.'},
+    lion:{name:'Lion',desc:'You are confident and warm. You like to organize people and protect what matters.'},
+    shark:{name:'Shark',desc:'You stay cool under pressure. You focus and finish what you start.'},
+  };
+  const QUESTIONS=[
+    { text:"Which place do you enjoy more on a weekend?",
+      options:[
+        {label:"A country house (finca) with family", hint:"Nature & tradition", map:["bear","wolf"]},
+        {label:"A modern mall or café in the city", hint:"City & friends", map:["fox","lion"]},
+        {label:"A walk in the mountains near Bogotá/Medellín", hint:"Fresh air & views", map:["eagle","cat"]},
+        {label:"A beach day in Cartagena or Santa Marta", hint:"Sun & energy", map:["tiger","shark"]},
+      ]},
+    { text:"Where do you study best?",
+      options:[
+        {label:"Quiet corner at home", hint:"Focus alone", map:["cat","owl"]},
+        {label:"Library or study room at school", hint:"Calm & order", map:["owl","snake"]},
+        {label:"Group study with classmates", hint:"Team spirit", map:["wolf","lion"]},
+        {label:"Any place with good Wi‑Fi and music", hint:"Flexible", map:["fox","butterfly"]},
+      ]},
+    { text:"In a project at school, you usually…",
+      options:[
+        {label:"Lead the plan and assign tasks", hint:"Guide others", map:["lion","wolf"]},
+        {label:"Make a clear plan and timeline", hint:"Strategy", map:["eagle","snake"]},
+        {label:"Add creative ideas and design", hint:"Creativity", map:["butterfly","fox"]},
+        {label:"Push the team to finish fast", hint:"Action", map:["tiger","shark"]},
+      ]},
+    { text:"Your communication style is…",
+      options:[
+        {label:"Kind and respectful", hint:"Warm leader", map:["bear","lion"]},
+        {label:"Short and direct", hint:"To the point", map:["shark","tiger"]},
+        {label:"Careful and thoughtful", hint:"Think first", map:["owl","snake"]},
+        {label:"Friendly and humorous", hint:"Social", map:["fox","cat"]},
+      ]},
+    { text:"After school, you prefer…",
+      options:[
+        {label:"Sports or gym at the club", hint:"Energy & goals", map:["tiger","lion"]},
+        {label:"Art, music, or design time", hint:"Creative flow", map:["butterfly","cat"]},
+        {label:"Volunteering or social project", hint:"Support others", map:["bear","wolf"]},
+        {label:"Reading, podcasts, or documentaries", hint:"Deep learning", map:["owl","snake"]},
+      ]},
+    { text:"On a family trip, you like…",
+      options:[
+        {label:"A well‑planned route and schedule", hint:"Plan first", map:["eagle","snake"]},
+        {label:"A beach or pool day with activities", hint:"Active fun", map:["tiger","shark"]},
+        {label:"City tour: museums, cafés, photos", hint:"Urban vibe", map:["fox","cat"]},
+        {label:"Nature walk and picnic", hint:"Calm time", map:["bear","wolf"]},
+      ]},
+    { text:"When something changes at the last minute…",
+      options:[
+        {label:"You adapt and try a new idea", hint:"Flexible", map:["butterfly","fox"]},
+        {label:"You make a new plan fast", hint:"Strategic", map:["eagle","snake"]},
+        {label:"You keep people calm and positive", hint:"Support", map:["bear","lion"]},
+        {label:"You act quickly and move forward", hint:"Action", map:["tiger","shark"]},
+      ]},
+    { text:"Pick the set that feels like you:",
+      options:[
+        {label:"Smart, patient, loyal", hint:"Steady", map:["wolf","bear"]},
+        {label:"Creative, stylish, curious", hint:"Fresh", map:["butterfly","fox"]},
+        {label:"Calm, observant, logical", hint:"Clear mind", map:["owl","snake"]},
+        {label:"Brave, focused, leader", hint:"Strong drive", map:["lion","tiger"]},
+      ]},
+    { text:"Your favorite study break is…",
+      options:[
+        {label:"Talking with friends at a café", hint:"Social energy", map:["fox","lion"]},
+        {label:"Short walk or stretching", hint:"Body & mind", map:["tiger","bear"]},
+        {label:"Quiet time with headphones", hint:"Solo focus", map:["cat","snake"]},
+        {label:"Looking at the view from the balcony", hint:"Perspective", map:["eagle","owl"]},
+      ]},
+    { text:"Which message feels right to you?",
+      options:[
+        {label:"Lead with heart", hint:"Care & guide", map:["lion","wolf"]},
+        {label:"Think, then act", hint:"Clarity", map:["owl","cat"]},
+        {label:"Change is growth", hint:"Evolve", map:["butterfly","snake"]},
+        {label:"Go big on goals", hint:"Impact", map:["tiger","shark"]},
+      ]},
+  ];
+  const state={index:0,answers:Array(QUESTIONS.length).fill(null)};
+  const $=id=>document.getElementById(id);
+  function begin(){ $('screen-intro').classList.add('hidden'); $('screen-result').classList.add('hidden'); $('screen-quiz').classList.remove('hidden'); state.index=0; renderQuestion(); }
+  function renderQuestion(){
+    const q=QUESTIONS[state.index];
+    $('q-text').textContent=q.text;
+    $('q-count').textContent=`Question ${state.index+1} of ${QUESTIONS.length}`;
+    $('q-progress').style.width=`${(state.index)/QUESTIONS.length*100}%`;
+    const form=$('q-form'); form.innerHTML='';
+    $('btnNext').disabled=state.answers[state.index]==null;
+    const colors=['#dbeafe','#fde68a','#fbcfe8','#bbf7d0'];
+    q.options.forEach((opt,i)=>{
+      const label=document.createElement('label'); label.className='opt';
+      const input=document.createElement('input'); input.type='radio'; input.name=`q${state.index}`; input.value=String(i);
+      const card=document.createElement('div'); card.className='card';
+      const thumb=document.createElement('div'); thumb.className='thumb'; thumb.style.background=colors[i%colors.length];
+      thumb.innerHTML='<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="4" y="4" width="56" height="56" rx="12" fill="white" stroke="#111" stroke-width="4"/><path d="M16 38c8 6 24 6 32 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="26" r="4" fill="#111"/><circle cx="40" cy="26" r="4" fill="#111"/></svg>';
+      const body=document.createElement('div');
+      const lab=document.createElement('div'); lab.className='label'; lab.textContent=opt.label;
+      const desc=document.createElement('div'); desc.className='desc'; desc.textContent=opt.hint;
+      body.appendChild(lab); body.appendChild(desc); card.appendChild(thumb); card.appendChild(body);
+      label.appendChild(input); label.appendChild(card); form.appendChild(label);
+      input.addEventListener('change',()=>{$('btnNext').disabled=false;});
+      if(state.answers[state.index]==i){ input.checked=true; $('btnNext').disabled=false; }
+    });
+    const first=form.querySelector('input[type="radio"]'); if(first) first.focus();
+  }
+  function getSelected(){ const c=$('q-form').querySelector('input[type="radio"]:checked'); return c?Number(c.value):null; }
+  function showResults(){
+    $('q-progress').style.width='100%'; $('screen-quiz').classList.add('hidden'); $('screen-result').classList.remove('hidden');
+    const allKeys=['wolf','owl','fox','cat','butterfly','bear','eagle','tiger','snake','lion','shark'];
+    const scores={}; allKeys.forEach(k=>scores[k]=0);
+    QUESTIONS.forEach((q,qi)=>{ const idx=state.answers[qi]; if(idx==null) return; q.options[idx].map.forEach(k=>scores[k]++); });
+    const entries=Object.entries(scores); const max=Math.max(...entries.map(e=>e[1])); const top=entries.filter(e=>e[1]===max).map(e=>e[0]);
+    const seed=state.answers.join('-'); const pick=top[Math.abs(hashCode(seed))%top.length];
+    const A=ANIMALS[pick]; const img=$('r-photo'); img.alt=A.name+' photo';
+    if(PHOTO[pick]){ img.src=PHOTO[pick]; } else { img.src=placeholder(A.name); }
+    $('r-title').innerHTML=`Your spirit animal is <span style="background:linear-gradient(90deg,var(--indigo),var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent">${A.name}</span>`;
+    $('r-tag').textContent=traitsTag(pick);
+    $('r-desc').textContent=A.desc;
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function placeholder(name){
+    return "data:image/svg+xml;utf8,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 140'><rect width='100%' height='100%' fill='white' stroke='#111' stroke-width='4'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='18'>`+name+`</text></svg>`);
+  }
+  function hashCode(s){let h=0; for(let i=0;i<s.length;i++){ h=((h<<5)-h)+s.charCodeAt(i); h|=0; } return h; }
+  function traitsTag(key){
+    switch(key){
+      case 'wolf': return 'Loyal • Team‑minded • Focused';
+      case 'owl': return 'Observant • Wise • Calm';
+      case 'fox': return 'Clever • Playful • Adaptive';
+      case 'cat': return 'Independent • Precise • Quiet';
+      case 'butterfly': return 'Transformative • Open‑minded • Creative';
+      case 'bear': return 'Steady • Protective • Patient';
+      case 'eagle': return 'Visionary • Strategic • Clear';
+      case 'tiger': return 'Bold • Driven • Fearless';
+      case 'snake': return 'Strategic • Resilient • Discreet';
+      case 'lion': return 'Confident • Warm‑hearted • Leader';
+      case 'shark': return 'Focused • Determined • Calm under pressure';
+      default: return '';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', ()=>{
+    document.getElementById('btnStart').addEventListener('click', begin);
+    document.getElementById('btnStartTop').addEventListener('click', begin);
+    document.getElementById('btnNext').addEventListener('click', ()=>{ const c=getSelected(); if(c==null) return; state.answers[state.index]=c; if(state.index<QUESTIONS.length-1){ state.index++; renderQuestion(); } else { showResults(); } });
+    document.getElementById('btnBack').addEventListener('click', ()=>{ if(state.index===0) return; state.index--; renderQuestion(); });
+    document.getElementById('btnRetake').addEventListener('click', ()=>{ state.index=0; state.answers=Array(QUESTIONS.length).fill(null); document.getElementById('screen-result').classList.add('hidden'); document.getElementById('screen-intro').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'}); });
+    document.getElementById('btnPrint').addEventListener('click', ()=>window.print());
+  });
+})();
+</script>
+</body>
+</html>
